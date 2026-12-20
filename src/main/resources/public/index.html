@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FogSafe · Winter commute planner</title><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="shell brand"><span class="logo" aria-hidden="true">≋</span> <strong>FogSafe</strong><span class="tag">WINTER COMMUTE PLANNER</span><span id="runtime" class="runtime">Checking Java runtime…</span></div></header>
+<main class="shell">
+<section class="hero"><p class="eyebrow">WINTER TRAVEL • INDIA</p><h1>Plan around the fog.</h1><p>Compare hourly visibility forecasts before heading out. Explore an alternative departure window when dense fog is expected.</p></section>
+<div class="layout">
+<section class="card controls"><h2>Plan your departure</h2><form id="forecast">
+<label for="city">Commute city</label><select id="city"><option value="23.2599,77.4126">Bhopal</option><option value="22.7196,75.8577" selected>Indore</option><option value="28.6139,77.2090">New Delhi</option><option value="26.8467,80.9462">Lucknow</option><option value="26.9124,75.7873">Jaipur</option><option value="25.5941,85.1376">Patna</option><option value="30.7333,76.7794">Chandigarh</option><option value="27.1767,78.0081">Agra</option></select>
+<label for="departure">Preferred departure (IST)</label><input type="datetime-local" id="departure" required>
+<button type="submit">Check forecast</button></form>
+<div class="divide"></div><h3>Try sample conditions</h3><p class="hint">Works offline with illustrative visibility values.</p><div class="examples"><button id="sample" type="button" class="secondary">Foggy morning demo</button></div>
+<form id="manual"><label for="visibility">Manual visibility (metres)</label><div class="manual"><input id="visibility" type="number" min="0" max="100000" value="120" required><button type="submit" class="secondary">Assess</button></div></form>
+</section>
+<section class="card results" aria-live="polite"><div class="result-head"><div><p class="eyebrow" id="source">DEMO DATA</p><h2 id="location">Indore · example commute</h2></div><span id="badge" class="badge">Loading</span></div><p id="status" class="hint"></p>
+<div id="notice" class="notice"><span class="metric-label">Visibility at preferred departure</span><strong id="distance">—</strong><h3 id="risk-title">Checking conditions…</h3><p id="advice"></p></div>
+<div id="recommendation" class="recommendation" hidden></div>
+<div id="hours" class="hours" aria-label="Visibility by departure hour"></div>
+<p class="fine">Forecasts are estimates for the city, not measurements along your route. This tool cannot determine whether driving is safe. Follow official alerts and actual road conditions.</p></section>
+</div>
+<section class="legend card"><h2>How to read visibility</h2><div class="legend-items"><span><i class="severe"></i>&lt; 50 m · very dense</span><span><i class="high"></i>50–199 m · dense</span><span><i class="elevated"></i>200–499 m · moderate</span><span><i class="caution"></i>500–999 m · shallow</span><span><i class="lower"></i>≥ 1 km · lower risk</span></div><p class="fine">Forecast data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Times are in India Standard Time. Manual and demo values are clearly labelled.</p></section>
+</main><footer class="shell">FogSafe · Winter Hacks 2026 project</footer>
+</body></html>
